@@ -1,0 +1,149 @@
+.mainContainer {
+  height: 100vh;
+  width: 100vw;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+
+  position: relative;
+  background-color: #050505;
+
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.mainContainer::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+.snapSection {
+  height: 100vh;
+  width: 100%;
+  scroll-snap-align: start;
+
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.fixedBackground {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.blobPositionBlue {
+  position: absolute;
+  top: -10%;
+  left: -10%;
+  width: 60vw;
+  max-width: 900px;
+}
+
+.fixedBackgroundNasa {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.blobPositionOrange {
+  position: absolute;
+  top: 40%;
+  right: -10%;
+  width: 50vw;
+  max-width: 820px;
+}
+
+.planetWrapper {
+  position: absolute;
+  top: 18%;
+  right: -6%;
+  width: min(52vw, 620px);
+  z-index: 2;
+  opacity: 0.95;
+}
+
+.nasaViewport {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: bottom center;
+}
+
+.nasaImg {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  height: auto;
+  display: block;
+
+  opacity: 0.95;
+}
+
+@media (max-width: 900px) {
+  .planetWrapper {
+    top: 22%;
+    right: -10%;
+    width: min(64vw, 720px);
+  }
+
+  .blobPositionBlue {
+    width: 70vw;
+  }
+
+  .blobPositionOrange {
+    width: 62vw;
+    top: 46%;
+  }
+
+}
+
+@media (max-width: 600px) {
+  .planetWrapper {
+    top: 26%;
+    right: -18%;
+    width: 86vw;
+  }
+
+  .blobPositionBlue {
+    top: -14%;
+    left: -22%;
+    width: 92vw;
+  }
+
+  .blobPositionOrange {
+    right: -24%;
+    width: 86vw;
+    top: 52%;
+  }
+
+  .nasaViewport {
+    background-position: bottom center;
+  }
+}
+
+.snapSectionFinal {
+  justify-content: flex-end;
+  align-items: stretch;
+  padding-bottom: 10px;
+}

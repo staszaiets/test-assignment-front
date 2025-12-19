@@ -1,0 +1,266 @@
+.container {
+
+  position: relative;
+
+  h1 {
+    font-weight: 500;
+    font-size: getRem(128);
+    line-height: 100%;
+    color: transparent;
+
+    @include rwd(1550) {
+      font-size: getRem(102);
+    }
+
+    @include rwd(1440) {
+      font-size: getRem(96);
+    }
+
+    @include rwd(700) {
+      font-size: getRem(64);
+    }
+
+    @include l {
+      font-size: getRem(44);
+    }
+
+    @include m {
+      font-size: getRem(32);
+    }
+  }
+
+  .gradientText {
+    background: linear-gradient(109.22deg, #B53EA4 3.07%, #FC6F32 47.61%, #FF4A59 93.05%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+
+  p {
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 100%;
+    padding: 36px 0;
+
+    @include xl {
+      padding: 24px 0;
+    }
+
+    @include l {
+      font-size: getRem(16);
+    }
+
+    @include m {
+      padding: 12px 0;
+    }
+  }
+}
+
+.stickyScope {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+
+.stickyLayer {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  z-index: 21;
+  pointer-events: none;
+}
+
+.heroOne {
+  position: relative;
+}
+
+.interactive {
+  pointer-events: auto;
+}
+
+.heroTwoOverlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12vh;
+  display: flex;
+  justify-content: center;
+
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+
+.headerLayer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+}
+
+
+.contentWrapper {
+  position: relative;
+  backface-visibility: hidden;
+  perspective: 1000px;
+  padding: 0 20px;
+}
+
+.titleStack {
+  position: relative;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.whiteTitleAbsolute {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+
+  background: transparent;
+  -webkit-text-fill-color: #fff;
+  color: #fff;
+
+  pointer-events: none;
+}
+
+.heroOnePlaceholder {
+  pointer-events: none;
+}
+
+.heroTwoContent {
+  display: flex;
+  align-items: flex-start;
+  justify-content: end;
+  padding: 0px 20px 100px;
+  z-index: 20;
+}
+
+.buttonsGrid {
+  width: 100%;
+  display: flex;
+  gap: 20px;
+
+  @include l {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 8px;
+
+    .llmModels {
+      grid-row-start: 2;
+    }
+
+    .price {
+      grid-column: span 2 / span 2;
+    }
+
+    .developers {
+      grid-row-start: 2;
+    }
+  }
+
+  div {
+    flex: 1;
+
+    @include l {
+      flex: auto;
+    }
+  }
+}
+
+.heroSpacer {
+  height: 20vh;
+  pointer-events: none;
+}
+
+.contentWrapper,
+.gradientText,
+.whiteTitleAbsolute {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+
+
+.singleTitle {
+  font-weight: 500;
+  font-size: 128px;
+  line-height: 100%;
+  margin: 0;
+
+  background: linear-gradient(109.22deg, #B53EA4 3.07%, #FC6F32 47.61%, #FF4A59 93.05%);
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+}
+
+.buttonContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  width: 100%;
+  background: linear-gradient(105.65deg, rgba(150, 52, 136, 0.2) 0.15%, rgba(252, 111, 50, 0.2) 130.58%, rgba(255, 74, 89, 0.2) 263.64%);
+  border-radius: 91px;
+  gap: 20px;
+  padding: 32px;
+
+  @include xl {
+    padding: 24px;
+  }
+
+  @include l {
+    gap: 16px;
+  }
+
+  @include m {
+    gap: 8px;
+  }
+
+  h2 {
+    font-weight: 700;
+    font-size: getRem(64);
+    line-height: 100%;
+
+    @include rwd(9000) {
+      font-size: getRem(32);
+    }
+
+    @include m {
+      font-size: getRem(24);
+    }
+  }
+
+  p {
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 100%;
+    padding: 0;
+    text-align: center;
+
+    @include rwd(900) {
+      font-size: getRem(16);
+    }
+
+    @include m {
+      font-size: getRem(12);
+    }
+  }
+}
+
+.titleStack { position: relative; }
+.whiteTitleAbsolute {
+  position: absolute;
+  inset: 0;
+  -webkit-text-fill-color: #fff;
+  color: #fff;
+  pointer-events: none;
+  will-change: opacity;
+}

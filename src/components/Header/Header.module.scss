@@ -1,0 +1,144 @@
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 48px;
+  padding: 32px 80px;
+
+  @include xl {
+    padding: 24px;
+  }
+
+  @include rwd(600) {
+    gap: 0;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 48px;
+
+  @include rwd(600) {
+    gap: 32px;
+  }
+}
+
+.burger {
+  display: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+
+  span {
+    display: block;
+    height: 2px;
+    margin: 7px 0;
+    background: currentColor;
+    border-radius: 2px;
+  }
+}
+
+.drawer {
+  display: none;
+}
+
+.overlay {
+  z-index: 100;
+  position: fixed;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+
+  background: rgba(10, 10, 10, 0.35);
+
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+
+.panel {
+  position: fixed;
+  z-index: 100;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: min(92vw, 420px);
+
+  background: var(--background);
+  color: var(--foreground);
+
+  transform: translateX(100%);
+  transition: transform 260ms ease;
+
+  box-shadow: -16px 0 40px rgba(0, 0, 0, 0.18);
+  padding: 18px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  outline: none;
+}
+
+.panelTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.panelTitle {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.close {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+}
+
+.panelContent {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.drawerOpen {
+  .overlay {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .panel {
+    transform: translateX(0);
+  }
+}
+
+@include l {
+  .actions {
+    display: none;
+  }
+
+  .burger {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .container {
+    justify-content: end;
+  }
+
+  .drawer {
+    display: block;
+  }
+}

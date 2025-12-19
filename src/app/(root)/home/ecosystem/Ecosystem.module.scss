@@ -1,0 +1,46 @@
+.container {
+  width: 100%;
+}
+
+.viewport {
+  width: 100%;
+  height: clamp(40px, 5vw, 100px);
+  overflow: hidden;
+  position: relative;
+}
+
+.track {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: clamp(30px, 4vw, 80px);
+  will-change: transform;
+}
+
+.card {
+  height: 100%;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 18px;
+  padding: 0 clamp(10px, 1.2vw, 20px);
+
+  min-width: 60px;
+
+  @media (min-width: 1001px) {
+    min-width: 0;
+    flex: 0 0 var(--eco-card-w);
+  }
+}
+
+.image {
+  max-height: 100%;
+  width: auto;
+  height: auto;
+
+  object-fit: scale-down;
+  display: block;
+  user-select: none;
+}

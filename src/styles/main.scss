@@ -1,0 +1,7 @@
+@use 'breakpoints';
+@use 'colors';
+@use 'functions';
+
+.swiper-slide-active {
+  z-index: 1;
+}
